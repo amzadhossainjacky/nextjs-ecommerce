@@ -1,117 +1,198 @@
 "use client";
-
 import React, { useState } from "react";
 import {
-  IoSearchOutline,
-  IoChevronDownOutline,
-  IoCartOutline,
-  IoMenuOutline,
-} from "react-icons/io5";
-import { FaRegUserCircle } from "react-icons/fa";
+  Search,
+  ShoppingCart,
+  UserCircle2,
+  ChevronDown,
+  Store,
+  MoreVertical,
+  Menu,
+  X,
+  Zap,
+  LayoutGrid,
+  Gift,
+  Languages,
+  CircleHelp,
+  TrendingUp,
+  Bell,
+} from "lucide-react";
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const categories = [
+    { name: "Minutes", img: "/nav-minutes.webp" },
+    { name: "Mobiles & Tablets", img: "/nav-mobiles.webp" },
+    { name: "Fashion", img: "/nav-fashion.webp", hasDropdown: true },
+    { name: "Electronics", img: "/nav-electronics.webp", hasDropdown: true },
+    { name: "TVs & Appliances", img: "/nav-appliances.webp" },
+    { name: "Home & Furniture", img: "/nav-home.webp", hasDropdown: true },
+    { name: "Flight Bookings", img: "/nav-travel.webp" },
+    { name: "Beauty, Food...", img: "/nav-beauty.webp", hasDropdown: true },
+    { name: "Grocery", img: "/nav-grocery.webp" },
+  ];
 
   return (
-    <nav className="bg-white w-full shadow-sm sticky top-0 z-50">
-      {/* Upper Section: Logo & Desktop Menu */}
-      <div className="max-w-[1248px] mx-auto px-4 py-2.5 flex items-center justify-between gap-4">
-        {/* Left: Hamburger (Mobile) & Logo */}
-        <div className="flex items-center gap-3">
-          {/* Mobile Hamburger Menu */}
-          <button
-            className="md:hidden text-2xl"
-            onClick={() => setIsOpen(!isOpen)}>
-            <IoMenuOutline />
-          </button>
+    <div className="w-full bg-[#f1f2f4]">
+      {/* --- Overlay for Mobile Sidebar --- */}
+      {isMenuOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-[100] transition-opacity"
+          onClick={() => setIsMenuOpen(false)}
+        />
+      )}
 
-          {/* Logo Box */}
-          <div className="bg-[#ffe11b] px-3 py-1.5 rounded-md flex items-center h-[32px] md:h-[36px] cursor-pointer">
-            <img
-              src="/fk-mp-c815b6.svg"
-              alt="Flipkart Logo"
-              className="h-full w-auto object-contain"
+      {/* --- Mobile Sidebar (Drawer) --- */}
+      <div
+        className={`fixed top-0 left-0 h-full w-[280px] bg-white z-[101] transform transition-transform duration-300 ease-in-out ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}>
+        <div className="bg-[#2874f0] text-white p-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <UserCircle2 size={24} />
+            <span className="font-bold">Login & Signup</span>
+          </div>
+          <button onClick={() => setIsMenuOpen(false)}>
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="overflow-y-auto h-[calc(100vh-60px)] py-2">
+          {/* Dummy Menu Items */}
+          <ul className="text-sm font-medium text-gray-700">
+            <li className="flex items-center gap-4 px-4 py-3 hover:bg-gray-100">
+              <Zap size={18} className="text-gray-500" /> SuperCoin Zone
+            </li>
+            <li className="flex items-center gap-4 px-4 py-3 hover:bg-gray-100">
+              <LayoutGrid size={18} className="text-gray-500" /> All Categories
+            </li>
+            <li className="flex items-center gap-4 px-4 py-3 hover:bg-gray-100">
+              <TrendingUp size={18} className="text-gray-500" /> Trending Stores
+            </li>
+            <li className="flex items-center gap-4 px-4 py-3 hover:bg-gray-100">
+              <Gift size={18} className="text-gray-500" /> Coupons & Offers
+            </li>
+            <hr className="my-2" />
+            <li className="flex items-center gap-4 px-4 py-3 hover:bg-gray-100">
+              <Languages size={18} className="text-gray-500" /> Choose Language
+            </li>
+            <li className="flex items-center gap-4 px-4 py-3 hover:bg-gray-100">
+              <Bell size={18} className="text-gray-500" /> Notifications
+            </li>
+            <li className="flex items-center gap-4 px-4 py-3 hover:bg-gray-100">
+              <CircleHelp size={18} className="text-gray-500" /> Help Center
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* --- Main Top Navbar --- */}
+      <nav className="bg-white w-full border-b border-gray-200 sticky top-0 z-50">
+        <div className="max-w-[1400px] mx-auto px-4 py-2.5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <button className="md:hidden" onClick={() => setIsMenuOpen(true)}>
+              <Menu size={24} className="text-gray-700" />
+            </button>
+            <div className="flex flex-col cursor-pointer shrink-0">
+              <img
+                src="/fk-mp-c815b6.svg"
+                alt="Flipkart"
+                className="h-6 md:h-10 object-contain"
+              />
+              <div className="flex items-center gap-1 text-[11px] italic text-gray-400 -mt-0.5">
+                <span>Explore</span>
+                <span className="text-yellow-500 font-bold flex items-center gap-0.5">
+                  Plus ✨
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="hidden md:flex flex-grow max-w-[700px] relative items-center">
+            <Search
+              className="absolute left-4 text-gray-500"
+              size={19}
+              strokeWidth={1.5}
+            />
+            <input
+              type="text"
+              placeholder="Search for Products, Brands and More"
+              className="w-full bg-[#f0f5ff] py-2.5 pl-12 pr-4 rounded-lg outline-none focus:bg-white border border-transparent focus:border-gray-300 transition-all text-[15px]"
+            />
+          </div>
+
+          <div className="flex items-center gap-2 md:gap-6 lg:gap-10 shrink-0">
+            <div className="flex items-center gap-2 cursor-pointer hover:bg-[#2874f0] hover:text-white px-3 py-2 rounded-lg group transition-all duration-300">
+              <UserCircle2 size={22} strokeWidth={1.5} />
+              <span className="font-normal hidden md:block">Login</span>
+              <ChevronDown
+                size={14}
+                className="group-hover:rotate-180 transition-transform"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 cursor-pointer relative">
+              <ShoppingCart size={22} strokeWidth={1.5} />
+              <span className="hidden md:block font-normal">Cart</span>
+            </div>
+
+            <div className="hidden lg:flex items-center gap-2 cursor-pointer group">
+              <Store size={22} strokeWidth={1.5} />
+              <span className="font-normal">Become a Seller</span>
+            </div>
+
+            <MoreVertical
+              size={20}
+              className="text-gray-500 cursor-pointer hidden md:block"
             />
           </div>
         </div>
 
-        {/* Center: Search Bar (Desktop Only) */}
-        <div className="hidden md:flex flex-grow max-w-[600px] relative">
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl font-light">
-            <IoSearchOutline />
-          </div>
-          <input
-            type="text"
-            placeholder="Search for Products, Brands and More"
-            className="w-full bg-[#f0f5ff] border border-transparent focus:border-blue-400 focus:bg-white outline-none py-2 pl-11 pr-4 rounded-lg text-black placeholder-gray-500 transition-all"
-          />
-        </div>
-
-        {/* Right: Actions (Desktop) */}
-        <div className="flex items-center gap-2 md:gap-8 text-[15px] md:text-[16px]">
-          {/* Login - Desktop */}
-          <div className="hidden md:flex items-center gap-2 cursor-pointer hover:bg-[#2874f0] hover:text-white px-4 py-1.5 rounded-lg group transition-all">
-            <FaRegUserCircle className="text-xl" />
-            <span className="font-normal">Login</span>
-            <IoChevronDownOutline className="text-[10px] group-hover:rotate-180 transition-transform" />
-          </div>
-
-          {/* User Icon - Mobile Only */}
-          <div className="md:hidden text-2xl text-gray-700">
-            <FaRegUserCircle />
-          </div>
-
-          {/* Cart Section */}
-          <div className="flex items-center gap-1.5 cursor-pointer">
-            <IoCartOutline className="text-2xl md:text-2xl" />
-            <span className="hidden md:inline font-normal">Cart</span>
-          </div>
-
-          {/* More - Desktop Only */}
-          <div className="hidden md:flex items-center gap-1 cursor-pointer group">
-            <span>More</span>
-            <IoChevronDownOutline className="text-[10px] group-hover:rotate-180 transition-transform" />
+        {/* Mobile Search Bar */}
+        <div className="md:hidden px-4 pb-3">
+          <div className="relative">
+            <Search
+              className="absolute left-3 top-2.5 text-gray-400"
+              size={18}
+            />
+            <input
+              type="text"
+              placeholder="Search for Products..."
+              className="w-full bg-[#f0f5ff] py-2 pl-10 pr-4 rounded-md outline-none text-sm"
+            />
           </div>
         </div>
-      </div>
+      </nav>
 
-      {/* Lower Section: Search Bar (Mobile Only) */}
-      <div className="md:hidden px-4 pb-3">
-        <div className="relative">
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">
-            <IoSearchOutline />
-          </div>
-          <input
-            type="text"
-            placeholder="Search for Products, Brands and More"
-            className="w-full bg-[#f0f5ff] outline-none py-2 pl-10 pr-4 rounded-md text-sm text-black placeholder-gray-400"
-          />
-        </div>
-      </div>
-
-      {/* Mobile Sidebar Overlay */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-[60] md:hidden"
-          onClick={() => setIsOpen(false)}>
-          <div
-            className="w-[280px] h-full bg-white p-5 flex flex-col gap-6"
-            onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center gap-3 border-b pb-4">
-              <FaRegUserCircle className="text-3xl text-gray-500" />
-              <span className="font-bold text-lg">Login & Signup</span>
+      {/* --- Second Nav: Category Bar --- */}
+      <div className="bg-white shadow-sm overflow-x-auto scrollbar-hide py-3 md:py-4">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between gap-8 min-w-max md:min-w-0">
+          {categories.map((cat, index) => (
+            <div
+              key={index}
+              className="flex flex-col items-center group cursor-pointer shrink-0">
+              <div className="w-16 h-16 md:w-18 md:h-18 mb-1 overflow-hidden">
+                <img
+                  src={cat.img}
+                  alt={cat.name}
+                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
+                />
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="text-[13px] md:text-[14px] font-semibold text-[#212121] group-hover:text-[#2874f0]">
+                  {cat.name}
+                </span>
+                {cat.hasDropdown && (
+                  <ChevronDown
+                    size={12}
+                    className="text-gray-400 group-hover:text-[#2874f0] transition-transform group-hover:rotate-180"
+                  />
+                )}
+              </div>
             </div>
-            <ul className="flex flex-col gap-5 text-gray-700 font-medium">
-              <li>All Categories</li>
-              <li>More on Flipkart</li>
-              <li>Choose Language</li>
-              <li>Offer Zone</li>
-              <li>Sell on Flipkart</li>
-            </ul>
-          </div>
+          ))}
         </div>
-      )}
-    </nav>
+      </div>
+    </div>
   );
 };
 
