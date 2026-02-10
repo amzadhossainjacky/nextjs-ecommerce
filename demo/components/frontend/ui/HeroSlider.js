@@ -49,7 +49,7 @@ const HeroSlider = () => {
                 >
                     {slides.map((slide) => (
                         <SwiperSlide key={slide.id}>
-                            <div className="w-full aspect-[16/4] cursor-pointer">
+                            <div className="w-full aspect-[16/6] md:aspect-[16/3] cursor-pointer">
                                 <img
                                     src={slide.img}
                                     alt={`Slide ${slide.id}`}

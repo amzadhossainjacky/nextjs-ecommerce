@@ -34,7 +34,7 @@ const Navbar = () => {
   ];
 
   return (
-      <div className="col-span-12 bg-amber-200 px-16 grid grid-cols-12 gap-2 h-12 justify-center items-center align-middle">
+      <div className="col-span-12 bg-white px-16 grid grid-cols-12 gap-2 h-16 justify-center items-center align-middle">
           {/* --- Overlay for Mobile Sidebar --- */}
           {/* {isMenuOpen && (
         <div
@@ -68,7 +68,7 @@ const Navbar = () => {
                   <input
                       type="text"
                       placeholder="Search for Products, Brands and More"
-                      className="w-full bg-[#f0f5ff] py-1 pl-12 pr-4 rounded-lg outline-none focus:bg-white border border-transparent focus:border-gray-300 transition-all text-[15px]"
+                      className="w-full bg-[#f0f5ff] py-2 pl-12 pr-4 rounded-lg outline-none focus:bg-white border border-transparent focus:border-gray-300 transition-all text-[15px]"
                   />
               </div>
           </div>
