@@ -1,13 +1,17 @@
 "use client";
-
+import React from "react";
 import { usePathname } from "next/navigation";
+import TopNavbar from "@/components/frontend/common/nav/TopNavbar";
+import Footer from "@/components/frontend/common/footer/Footer";
+
+import HeroSlider from "@/components/frontend/shared/slider/HeroSlider";
 
 function GuestShell({ children }) {
   return (
     <>
-      <header>Guest Header</header>
-      <main>{children}</main>
-      <footer>Guest Footer</footer>
+      <TopNavbar />
+      {children}
+      <Footer />
     </>
   );
 }
@@ -33,5 +37,14 @@ export default function AppShell({ user, children }) {
     return <CustomerShell>{children}</CustomerShell>;
   }
 
-  return <GuestShell>{children}</GuestShell>;
+  return (
+    <>
+      <div className="min-h-screen bg-gray-100 justify-center max-w-full">
+        <div className="mx-auto grid grid-cols-12 gap-2">
+          <GuestShell>{children}</GuestShell>
+        </div>
+      </div>
+      
+    </>
+  );
 }

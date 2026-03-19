@@ -1,16 +1,5 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import LayoutShell from "./LayoutShell";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import LayoutShell from "@/components/frontend/layout/main/LayoutShell";
 
 export const metadata = {
   title: "Create Next App",
@@ -19,7 +8,7 @@ export const metadata = {
 
 // pseudo: replace this with your real auth/session logic
 async function getCurrentUser() {
-  return { role: "sadasd" }; // or "customer", "guest"...
+  return { role: "customer" }; // or "customer", "guest"...
 }
 
 export default async function RootLayout({ children }) {
@@ -27,9 +16,14 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body
+        data-new-gr-c-s-check-loaded="14.1274.0"
+        data-gr-ext-installed=""
+        cz-shortcut-listen="true"
+      >
         <LayoutShell user={user}>{children}</LayoutShell>
       </body>
     </html>
   );
 }
+

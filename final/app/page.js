@@ -1,7 +1,13 @@
-export default function Home() {
+import Home from "@/components/frontend/home/Home";
+export const metadata = {
+  title: "Online Shopping in Bangladesh: Order Now from Jacky.com.bd",
+  description: "Bangladesh's Best Online Shopping Store with 17+ Million Products at Resounding Discounts in Dhaka & All Across Bangladesh with Cash on Delivery (COD).",
+};
+
+export default function Page() {
   return (
-    <div className=" bg-gray-100 justify-center max-w-full">
-      <h1 className="text-3xl font-bold text-center text-gray-900">Landing Page</h1>
-    </div>
+    <Home />
   );
 }
+
+

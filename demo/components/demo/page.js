@@ -15,8 +15,6 @@ const Page = () => {
               <BottomNav></BottomNav>
               <HeroSlider></HeroSlider>
               <FeatureCard></FeatureCard>
-
-              
           </div>
       </div>
   );
